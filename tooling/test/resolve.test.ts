@@ -100,6 +100,21 @@ describe('resolvePreview', () => {
     expect(props).toMatchObject({ width: 886, height: 1920 });
   });
 
+  it('turns an iPhone or iPad preview to the footage’s orientation, but never a Mac’s', () => {
+    const size = (device: string, width: number, height: number) => {
+      const props = resolvePreview(preview({ device }), {
+        ...sources,
+        manifest: { ...manifest, width, height },
+      });
+      return { width: props.width, height: props.height };
+    };
+    expect(size('ipad', 2752, 2064)).toEqual({ width: 1600, height: 1200 });
+    expect(size('ipad', 2064, 2752)).toEqual({ width: 1200, height: 1600 });
+    expect(size('iphone', 2868, 1320)).toEqual({ width: 1920, height: 886 });
+    expect(size('mac', 2752, 2064)).toEqual({ width: 1920, height: 1080 });
+    expect(size('mac', 2064, 2752)).toEqual({ width: 1920, height: 1080 });
+  });
+
   it('leaves trimmed footage out of either end, across stretches', () => {
     const props = resolvePreview(
       preview({ scenes: [{ scene: 'climb', trim: { start: 1.5, end: 0.5 } }] }),

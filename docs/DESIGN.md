@@ -11,8 +11,8 @@ number here.
   500 MB.
 - A stereo AAC track is required; a silent one is fine. Previews autoplay muted
   on the product page and in search.
-- Up to three per size and locale. iPhone is 886×1920, iPad 1200×1600, Mac
-  1920×1080.
+- Up to three per size and locale. iPhone is 886×1920 and iPad 1200×1600,
+  either way up; Mac 1920×1080.
 - The poster frame defaults to 5 s in. Changing it on an approved preview means
   resubmitting.
 - Guideline 2.3.4: previews "may only use video screen captures of the app

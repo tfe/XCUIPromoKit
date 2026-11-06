@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- An iPhone or iPad preview takes the orientation of its footage. A take
+  filmed in landscape renders a landscape preview, 1920×886 on an iPhone or
+  1600×1200 on an iPad, both sizes App Store Connect accepts. Before, every
+  preview rendered portrait, so landscape footage was cropped to a portrait
+  slice of its middle. A Mac preview stays 1920×1080.
+
 ### Fixed
 
 - A rendered ProRes master shows the colours its preview does. Its colour

@@ -206,6 +206,12 @@ A screenshot shows a `still` the test captured, or a `file` relative to
 device. `"highlights": false` renders a still without the regions its test
 highlighted.
 
+A preview renders at its device's App Store size: 886×1920 on an iPhone,
+1200×1600 on an iPad and 1920×1080 on a Mac. An iPhone or iPad take filmed in
+landscape renders landscape, at 1920×886 or 1600×1200. To film one, turn the
+device with `XCUIDevice.shared.orientation` before the take starts rolling, and
+leave it turned until the take finishes.
+
 A preview's `poster` names a scene and a moment `at` seconds after it
 arrives. `promokit render` writes its App Store Connect time code
 (`HH:MM:SS:FF`) beside the preview as `<name>-poster.txt`, and the frame as

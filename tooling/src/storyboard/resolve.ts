@@ -1,5 +1,5 @@
 import { keepsFootage, type Manifest, type Range, type Scene } from '../capture/manifest.ts';
-import { previewFormats } from '../devices.ts';
+import { previewFormats, type Size } from '../devices.ts';
 import type {
   Caption,
   Clip,
@@ -9,7 +9,16 @@ import type {
   TapMark,
   TimelineProps,
 } from '../remotion/props.ts';
-import type { Copy, Preview, PreviewScene, SceneCaption, Speed, Stretch, Trim } from './schema.ts';
+import type {
+  Copy,
+  DeviceClass,
+  Preview,
+  PreviewScene,
+  SceneCaption,
+  Speed,
+  Stretch,
+  Trim,
+} from './schema.ts';
 import { playedAt, playedLength } from './speed.ts';
 
 /** A stretch of footage kept for a scene, and how fast it plays. */
@@ -36,10 +45,21 @@ export type PreviewSources = TimelineSources & { brandCSS: string };
 /** Turns a storyboard preview and its prepared take into the Preview composition's props. */
 export function resolvePreview(preview: Preview, sources: PreviewSources): PreviewProps {
   return {
-    ...previewFormats[preview.device],
+    ...previewSize(preview.device, sources.manifest),
     brandCSS: sources.brandCSS,
     ...resolveTimeline(preview, sources),
   };
+}
+
+/**
+ * The device's preview size, turned to the footage's orientation. App Store Connect takes an
+ * iPhone or iPad preview either way up, so a landscape take fills a landscape preview rather than
+ * being cropped to a portrait slice of it. A Mac preview is always landscape.
+ */
+function previewSize(device: DeviceClass, footage: Size): Size {
+  const { width, height } = previewFormats[device];
+  const turned = device !== 'mac' && width > height !== footage.width > footage.height;
+  return turned ? { width: height, height: width } : { width, height };
 }
 
 /** Edits a take's scenes as `timeline` says, and joins them. */
