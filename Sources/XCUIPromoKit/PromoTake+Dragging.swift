@@ -46,6 +46,7 @@
       settle: TimeInterval
     ) {
       let from = start.screenPoint, to = end.screenPoint
+      let noted = appPoints([from, to])
       keepTail(settle: settle) {
         start.press(
           forDuration: press,
@@ -53,7 +54,7 @@
           withVelocity: Self.velocity(from: from, to: to, duration: duration),
           thenHoldForDuration: hold
         )
-        noteDrag(from: from, to: to, press: press, duration: duration, hold: hold)
+        noteDrag(along: noted, press: press, duration: duration, hold: hold)
         Thread.sleep(forTimeInterval: settle)
       }
     }
@@ -115,11 +116,12 @@
       settle: TimeInterval
     ) {
       let path = points.map(\.screenPoint)
+      let noted = appPoints(path)
       let timing = TouchPath(through: path, press: press, duration: duration, hold: hold)
       keepTail(settle: settle) {
         do {
           try synthesizeTouch(along: path, timing: timing)
-          noteDrag(along: path, press: press, duration: duration, hold: hold)
+          noteDrag(along: noted, press: press, duration: duration, hold: hold)
         } catch {
           XCTFail("Couldn’t trace the touch: \(error.localizedDescription)")
         }
@@ -155,6 +157,26 @@
         hold: hold,
         settle: settle
       )
+    }
+
+    /// `points`, in the screen's coordinates, in the app's, which the take logs touches in.
+    private func appPoints(_ points: [CGPoint]) -> [CGPoint] {
+      let corner = { (dx: CGFloat, dy: CGFloat) in
+        self.app.coordinate(withNormalizedOffset: CGVector(dx: dx, dy: dy)).screenPoint
+      }
+      let topLeading = corner(0, 0)
+      let topTrailing = corner(1, 0)
+      let bottomLeading = corner(0, 1)
+      let frame = app.frame
+      return points.map {
+        TakeLog.point(
+          $0,
+          in: frame,
+          topLeading: topLeading,
+          topTrailing: topTrailing,
+          bottomLeading: bottomLeading
+        )
+      }
     }
 
     private func synthesizeTouch(along path: [CGPoint], timing: TouchPath) throws {

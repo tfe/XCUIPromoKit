@@ -124,4 +124,28 @@ extension TakeLog {
       y: (point.y - frame.minY) / frame.height
     )
   }
+
+  /**
+   Where `point`, in the screen's coordinates, falls in the coordinates of `frame`, given where
+   the frame's top-leading, top-trailing and bottom-leading corners fall on the screen.
+
+   An `XCUICoordinate`'s `screenPoint` is in the screen's coordinates, which stay portrait when
+   the device turns, while the app's frame, and its elements' frames, turn with it.
+   */
+  static func point(
+    _ point: CGPoint,
+    in frame: CGRect,
+    topLeading: CGPoint,
+    topTrailing: CGPoint,
+    bottomLeading: CGPoint
+  ) -> CGPoint {
+    let across = CGVector(dx: topTrailing.x - topLeading.x, dy: topTrailing.y - topLeading.y)
+    let down = CGVector(dx: bottomLeading.x - topLeading.x, dy: bottomLeading.y - topLeading.y)
+    let offset = CGVector(dx: point.x - topLeading.x, dy: point.y - topLeading.y)
+    let determinant = across.dx * down.dy - across.dy * down.dx
+    guard determinant != 0 else { return point }
+    let x = (offset.dx * down.dy - offset.dy * down.dx) / determinant
+    let y = (across.dx * offset.dy - across.dy * offset.dx) / determinant
+    return CGPoint(x: frame.minX + x * frame.width, y: frame.minY + y * frame.height)
+  }
 }

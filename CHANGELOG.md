@@ -33,6 +33,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - An iPad's status bar shows Apple's date, Tuesday, January 9, beside 9:41,
   not the day the take was recorded, and every device shows a full battery
   that isn't charging, as Apple's marketing images do.
+- A drag or trace on a turned device is marked where the finger went. They
+  logged the touch's points in the screen's coordinates, which stay portrait,
+  against the app's frame, which turns, so on a landscape iPad their marks
+  landed far from the touch. Taps on elements were already right.
 
 ## [2.0.0] - 2026-10-28
 

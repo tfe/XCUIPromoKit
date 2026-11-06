@@ -101,4 +101,27 @@ struct `Take log` {
     )
     #expect(point == CGPoint(x: 0.25, y: 0.75))
   }
+
+  @Test
+  func `finds a screen point in a frame the screen lays out turned`() {
+    let landscape = CGRect(x: 0, y: 0, width: 1376, height: 1032)
+    let turned = TakeLog.point(
+      CGPoint(x: 454, y: 688),
+      in: landscape,
+      topLeading: CGPoint(x: 1032, y: 0),
+      topTrailing: CGPoint(x: 1032, y: 1376),
+      bottomLeading: .zero
+    )
+    #expect(abs(turned.x - 688) < 0.001)
+    #expect(abs(turned.y - 578) < 0.001)
+
+    let upright = TakeLog.point(
+      CGPoint(x: 110, y: 717),
+      in: CGRect(x: 0, y: 0, width: 440, height: 956),
+      topLeading: .zero,
+      topTrailing: CGPoint(x: 440, y: 0),
+      bottomLeading: CGPoint(x: 0, y: 956)
+    )
+    #expect(upright == CGPoint(x: 110, y: 717))
+  }
 }
